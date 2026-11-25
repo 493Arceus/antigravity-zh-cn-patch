@@ -1,7 +1,7 @@
 /**
  * AntiGravity Client Chinese Localization Engine (zh-CN.js)
  * Fully exhaustive, deep-inspected runtime UI translator
- * Auto-generated: 2026-11-16T02:24:55.069Z
+ * Auto-generated: 2026-11-25T18:05:00.000Z
  */
 (function() {
   'use strict';
@@ -3218,7 +3218,437 @@
   "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).": "如何使用 `run_workflow` 工具编写并运行动态工作流脚本：通过 `agent`、`parallel`、`pipeline` 与 `phase` 编排多智能体的 Python 脚本。适用于可拆分为多个独立或阶段性子任务的场景（单个子任务请使用子智能体）。",
   "ONLY for the native-swarm worker whose brief says it is the monitor. On a timer, it checks whether the whole swarm has stalled and calls on the one member who can unstick it. Coordinators and other workers: do not load this.": "仅限任务简报中指定为监控者（Monitor）的原生蜂群成员使用。定时检查整个蜂群是否停滞并唤醒可解除阻塞的成员。协调者及其他成员请勿加载。",
   "ONLY for the native-swarm worker whose brief says it is the narrator. It watches the board and keeps the facts behind the user's Overview (view.json) current. Coordinators and other workers: do not load this.": "仅限任务简报中指定为记录员（Narrator）的原生蜂群成员使用。持续关注消息面板并实时更新用户概览（view.json）中的事实状态。协调者及其他成员请勿加载。",
-  "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.": "发现与当前任务相关的 UI 插件面板，并在对话中提供一键切换胶囊按钮以便在侧边栏打开。当运行中的 UI 插件面板有助于当前操作，或用户刚启用新 UI 插件面板时使用。"
+  "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.": "发现与当前任务相关的 UI 插件面板，并在对话中提供一键切换胶囊按钮以便在侧边栏打开。当运行中的 UI 插件面板有助于当前操作，或用户刚启用新 UI 插件面板时使用。",
+
+  // === v2.35.1 Builtin Skills ===
+  "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.": "通过 HTTP+JSON 以编程方式管理本地 Antigravity 对话：创建新对话（可附带初始提示词）、列出对话、读取对话元数据和运行状态，以及重命名、归档、置顶、星标、加标签、分组或删除对话。当用户要求管理对话或自动化脚本需在子智能体工具调用之外管理对话时使用。",
+  "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.": "仅限处于活跃 /swarm 会话中的协调者（Coordinator）使用。用于撰写蜂群 UI 概览所需展示的目标、工作分组与截图时间线；请在分派并添加首批成员前加载此技能。非 /swarm 会话请勿加载。",
+
+  // === v2.35.1 Settings & General UI ===
+  "Enable browser agent": "启用浏览器智能体",
+  "Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.": "允许智能体打开 URL、读取网页并与浏览器内容交互。这能让智能体获取重要知识并验证结果，但任何浏览器集成都会增加暴露于外部恶意安全风险的概率。",
+  "Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).": "根据初始提示词创建新 Cog 工作区时使用的 Git-on-Borg 仓库（例如 chromium/chromium/src 或 android/platform/superproject）。",
+  "e.g., chromium/chromium/src": "例如 chromium/chromium/src",
+
+  // === v2.35.1 Orchestrator & Model Selection ===
+  "Orchestrator": "编排器 (Orchestrator)",
+  "Orchestrator Model": "编排器模型",
+  "Orchestrator Settings": "编排器设置",
+  "Orchestrator model selection": "编排器模型选择",
+  "Executor Model": "执行器模型",
+  "The Orchestrator's own planner": "编排器自带规划器",
+  "Default (Gemini Pro)": "默认 (Gemini Pro)",
+  "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "选择编排器使用的模型。以更强、更智能的编排器模型搭配更快、更低成本的执行器模型，可用更少的 Token 获得高质量输出。",
+  "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.": "“默认”模式使用服务端托管路由和编排器配额；“自定义”模式可为编排与执行分别固定特定模型。",
+  "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "负责规划工作、制定设计决策并审查结果，建议选择顶级模型。您也可以在模型菜单的“编排器”一行中为单个对话单独指定。",
+  "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "负责执行计划：搜索、编辑、构建与测试，建议选择更快、更低成本的模型。",
+  "Thinking effort": "思考深度",
+  "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "控制模型在回复前投入推理的时间与配额。更高的思考深度可提升难题准确率，但会增加响应耗时和配额消耗。",
+  "Model cannot be changed while the agent is running": "智能体运行期间无法更改模型",
+
+  // === v2.35.1 Inbox, Sidebar, Split & Conversation Controls ===
+  "Inbox": "收件箱",
+  "Inbox Mode": "收件箱模式",
+  "Working Section": "运行中分组",
+  "Keep running conversations in a separate Working section instead of in the Inbox.": "将正在运行的对话保留在独立的“运行中”分组，而非留在收件箱中。",
+  "Auto-Resolve": "自动解决",
+  "Move idle Inbox conversations to Resolved automatically after the selected time.": "在选定时间后自动将空闲的收件箱对话移至“已解决”。",
+  "3 days": "3 天",
+  "7 days": "7 天",
+  "14 days": "14 天",
+  "21 days": "21 天",
+  "Any time": "任意时间",
+  "Never": "从不",
+  "Resolved": "已解决",
+  "Resolve": "解决",
+  "Resolve conversation": "设为已解决",
+  "Conversation resolved": "对话已设为已解决",
+  "Moved to Resolved.": "已移至“已解决”。",
+  "Return to Inbox": "返回收件箱",
+  "Returned conversation to Inbox": "已将对话移回收件箱",
+  "Resolve conflicts first": "请先解决冲突",
+  "Pinned": "已置顶",
+  "Automatically pin conversations when you send a message. Unpin as needed to keep your Pinned list focused.": "发送消息时自动置顶对话。可按需取消置顶以保持置顶列表精简。",
+  "Unread": "未读",
+  "All caught up": "已全部处理",
+  "Manual Order": "手动排序",
+  "Last Activity": "最近活动",
+  "Locked while grouped by Status": "按状态分组时已锁定",
+  "Filters": "筛选",
+  "Customize Sidebar": "自定义侧边栏",
+  "View archived in the sidebar (![tune](icon://tune) Customize Sidebar).": "可在侧边栏中查看已归档项目（![tune](icon://tune) 自定义侧边栏）。",
+  "View archived in the sidebar (Customize Sidebar).": "可在侧边栏中查看已归档项目（自定义侧边栏）。",
+  "No archived conversations": "暂无已归档对话",
+  "No matching conversations": "无匹配的对话",
+  "Continue as a New Conversation": "作为新对话继续",
+  "Continue as a new conversation": "作为新对话继续",
+  "Continue in Current Workspace": "在当前工作区继续",
+  "Continue in New Workspace": "在新工作区继续",
+  "Continue in Shared Workspace": "在共享工作区继续",
+  "Move": "移动",
+  "Move Conversation": "移动对话",
+  "Move Up": "上移",
+  "Move Down": "下移",
+  "Active Skills": "已启用技能",
+  "Unsent draft": "未发送草稿",
+  "Edits the conversation title": "编辑对话标题",
+  "Loaded older messages": "已加载较早消息",
+  "Loading messages": "正在加载消息",
+  "Loading newer messages": "正在加载较新消息",
+  "Searching older messages": "正在搜索较早消息",
+  "Couldn't load older messages. Try again.": "无法加载较早消息，请重试。",
+  "Select Sidebar Item 1": "选择侧边栏第 1 项",
+  "Select Sidebar Item 2": "选择侧边栏第 2 项",
+  "Select Sidebar Item 3": "选择侧边栏第 3 项",
+  "Select Sidebar Item 4": "选择侧边栏第 4 项",
+  "Select Sidebar Item 5": "选择侧边栏第 5 项",
+  "Select Sidebar Item 6": "选择侧边栏第 6 项",
+  "Select Sidebar Item 7": "选择侧边栏第 7 项",
+  "Select Sidebar Item 8": "选择侧边栏第 8 项",
+  "Select Sidebar Item 9": "选择侧边栏第 9 项",
+
+  // === v2.35.1 Composer, Shortcuts, Queued Messages & Subagents ===
+  "Input Box": "输入框",
+  "Send message": "发送消息",
+  "Choose which key sends a message in the chat composer.": "选择在对话输入框中用于发送消息的快捷键。",
+  "Cmd+Enter": "Cmd+Enter",
+  "Ctrl+Enter": "Ctrl+Enter",
+  "CmdOrCtrl+Enter": "Cmd/Ctrl+Enter",
+  "Cmd+click to open": "Cmd+点击打开",
+  "Ctrl+click to open": "Ctrl+点击打开",
+  "Press Cmd+Enter to send, Enter for a new line.": "按 Cmd+Enter 发送，Enter 换行。",
+  "Press Ctrl+Enter to send, Enter for a new line.": "按 Ctrl+Enter 发送，Enter 换行。",
+  "Press Enter to send, Shift+Enter for a new line.": "按 Enter 发送，Shift+Enter 换行。",
+  "Keybinding Scheme": "快捷键方案",
+  "Antigravity (AGY) Style": "Antigravity (AGY) 风格",
+  "VS Code Default": "VS Code 默认",
+  "VS Code": "VS Code",
+  "VS Code keyboard shortcuts": "VS Code 键盘快捷键",
+  "Choose between non-colliding VS Code defaults or standalone Antigravity chords.": "在无冲突的 VS Code 默认快捷键或独立 Antigravity 组合键之间选择。",
+  "Customize Shortcuts": "自定义快捷键",
+  "Manage your keybinding scheme and customize shortcuts in VS Code.": "在 VS Code 中管理快捷键方案并自定义快捷键。",
+  "All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.": "所有生效中的 Antigravity 快捷键与用户自定义键位覆盖均由 VS Code 直接管理。",
+  "Inspect live bindings or record custom key chords filtered to": "查看实时键位绑定或录制筛选后的自定义快捷键：",
+  "Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings": "Ctrl+L 聚焦输入框，Ctrl+Shift+L 新建对话，Ctrl+Shift+A 选择器，Ctrl+Shift+, 设置",
+  "Message queued.": "消息已加入队列。",
+  "Messages now send immediately. Configure in": "消息现已改为立即发送。可前往此处配置：",
+  "Failed to send queued message": "发送排队消息失败",
+  "Sends after agent finishes working.": "将在智能体完成当前工作后发送。",
+  "Agent finished. Queued messages send after background work finishes.": "智能体已完成。排队消息将在后台任务结束后发送。",
+  "Instead of queueing, try asking the agent to do something after the current task.": "除了排队发送，您也可以尝试要求智能体在当前任务完成后再执行操作。",
+  "Interrupt Agent": "中断智能体",
+  "Waiting for subagent": "正在等待子智能体",
+  "1 background task": "1 个后台任务",
+  "1 subagent": "1 个子智能体",
+  "background work": "后台任务",
+  "This subagent was killed and can no longer be messaged.": "此子智能体已被终止，无法再向其发送消息。",
+  "Messaging subagents isn't supported in remote conversations yet.": "远程对话暂不支持向子智能体发送消息。",
+  "Needs Input": "等待输入",
+  "Stalled": "已停滞",
+  "No agents": "暂无智能体",
+  "Side Question Selection": "附加问题选区",
+  "Insert into main conversation": "插入主对话",
+  "Unarchive the main conversation to insert": "请先取消归档主对话再插入",
+  "The main conversation's input isn't available right now.": "主对话的输入框当前不可用。",
+  "This side question isn't available in this conversation.": "此对话中不支持该附加问题。",
+  "Type your own answer": "输入您的自定义回答",
+  "Answered": "已回答",
+  "Answered in chat": "已在对话中回答",
+  "Reply": "回复",
+  "Response actions": "回复操作",
+  "Switch to RTL text direction": "切换为从右向左文本方向",
+  "Switch to default text direction": "切换为默认文本方向",
+  "Text Selection": "文本选择",
+  "Describe your changes": "描述您的更改",
+  "Describe your changes, or leave empty to auto-generate": "描述您的更改，或留空以自动生成",
+  "Commit message cannot be empty": "提交说明不能为空",
+  "Terminal window": "终端窗口",
+  "Terminal: Select All": "终端：全选",
+
+  // === v2.35.1 Built-in Browser, Cookies, Viewers & Screenshots ===
+  "Browsing data": "浏览数据",
+  "Clear Browsing Data?": "清除浏览数据？",
+  "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "清除内置浏览器的历史记录、Cookie 和站点数据，或按站点管理 Cookie。",
+  "Choose what to clear from the built-in browser. It can't be undone.": "选择要从内置浏览器中清除的数据，此操作无法撤销。",
+  "An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.": "有智能体正在使用内置浏览器。清除其数据会退出智能体在各网站的登录状态，并可能中断任务。",
+  "Cookies and other site data": "Cookie 及其他站点数据",
+  "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "包含 Cookie、站点存储与缓存。将退出内置浏览器中所有网站的登录状态并重新加载已打开的标签页。",
+  "Cookies by Site": "按站点管理 Cookie",
+  "Sites with cookies": "包含 Cookie 的站点",
+  "No sites have cookies in the built-in browser.": "内置浏览器中没有包含 Cookie 的站点。",
+  "Search sites": "搜索站点",
+  "Search sites...": "搜索站点...",
+  "Visited URLs and autocomplete suggestions.": "访问过的 URL 与自动补全建议。",
+  "Cleared built-in browser data": "已清除内置浏览器数据",
+  "Cleared built-in browser history": "已清除内置浏览器历史记录",
+  "Couldn't clear browsing data. Try again.": "无法清除浏览数据，请重试。",
+  "Couldn't load cookies.": "无法加载 Cookie。",
+  "Couldn't delete cookies for": "无法删除以下站点的 Cookie：",
+  "Browser screenshot": "浏览器截图",
+  "Open browser screenshot": "打开浏览器截图",
+  "Open with": "打开方式",
+  "System default app": "系统默认应用",
+  "HTML viewer": "HTML 查看器",
+  "Image viewer": "图片查看器",
+  "PDF viewer": "PDF 查看器",
+  "Text viewer": "文本查看器",
+  "Notebook viewer": "Notebook 查看器",
+  "Audio player": "音频播放器",
+  "Video player": "视频播放器",
+  "Subtitle": "字幕",
+  "Live preview unavailable": "实时预览不可用",
+  "Direct network access is blocked in sandbox preview": "沙盒预览中已阻止直接网络访问",
+  "Synchronous XMLHttpRequest is blocked in sandbox preview": "沙盒预览中已阻止同步 XMLHttpRequest",
+  "File exceeds the 200MB display limit, so it can't be opened or downloaded here.": "文件超过 200MB 显示限制，无法在此处打开或下载。",
+  "Yes, allow": "是，允许",
+  "Yes, always allow": "是，始终允许",
+  "Yes, allow downloads from": "是，允许来自以下来源的下载：",
+  "Yes, always allow downloads from": "是，始终允许来自以下来源的下载：",
+  "Yes, allow for this conversation": "是，在此对话中允许",
+  "Yes, allow for this task": "是，在此任务中允许",
+  "Yes, allow this download": "是，允许此次下载",
+  "Yes, allow this time": "是，仅此次允许",
+  "in this conversation": "（在此对话中）",
+  "for this run": "（仅本次运行）",
+  "in Browser": "（在浏览器中）",
+  "~/Downloads": "~/Downloads",
+  "Remote Debugging Required": "需要启用远程调试",
+  "Browser tools run on the SSH host this window is connected to, and Chrome there isn't accepting remote debugging. Complete these steps on the SSH host, not on this computer:": "浏览器工具运行在此窗口连接的 SSH 主机上，但该主机上的 Chrome 未启用远程调试。请在 SSH 主机（而非本机）上完成以下步骤：",
+
+  // === v2.35.1 Voice, Microphone & Languages ===
+  "Dictation languages": "听写语言",
+  "Dictation language options": "听写语言选项",
+  "Available dictation languages": "可用听写语言",
+  "Selected dictation languages": "已选听写语言",
+  "Auto-detect (browser defaults)": "自动检测（浏览器默认）",
+  "Constrain voice dictation to selected languages in priority order. Leave empty to auto-detect.": "按优先级顺序将语音听写限制为所选语言；留空则自动检测。",
+  "Toggle language list": "展开/收起语言列表",
+  "Voice dictation unavailable": "语音听写不可用",
+  "Stop transcription": "停止转录",
+  "Streaming audio feature is not available": "流式音频功能不可用",
+  "Audio streaming transcription not available": "音频流式转录不可用",
+  "Speech recognition service is failing, and the current model doesn't support direct audio file input.": "语音识别服务异常，且当前模型不支持直接音频文件输入。",
+  "Microphone problem": "麦克风异常",
+  "Microphone silent": "麦克风无声音",
+  "Check that the microphone is unmuted and the right input device is selected.": "请检查麦克风是否已取消静音，并确认已选择正确的输入设备。",
+  "No microphone was found on this machine. Connect or enable an input device and try again.": "未在此设备上检测到麦克风。请连接或启用输入设备后重试。",
+  "Microphone access is blocked by your operating system. Grant microphone permission in System Settings and try again.": "操作系统已阻止访问麦克风。请在系统设置中授予麦克风权限后重试。",
+  "Microphone is already in use by another recording session.": "麦克风正被其他录音会话占用。",
+  "Microphone capture ended unexpectedly.": "麦克风采集意外中断。",
+  "Microphone capture failed.": "麦克风采集失败。",
+  "Microphone capture is not supported in this environment.": "当前环境不支持麦克风采集。",
+  "Failed to connect to host microphone server": "连接宿主机麦克风服务失败",
+  "Host microphone server is unavailable": "宿主机麦克风服务不可用",
+  "Host microphone startup aborted": "宿主机麦克风启动已中止",
+  "Host microphone WebSocket closed before capture started": "采集开始前宿主机麦克风 WebSocket 已关闭",
+  "Timed out waiting for host microphone server ready": "等待宿主机麦克风服务就绪超时",
+  "Stream closed before session was ready": "流在会话就绪前已关闭",
+  "ELMO Composite": "ELMO Composite",
+  "Run Jetski Live on the ELMO composite voice actor.": "在 ELMO 合成语音角色上运行 Jetski Live。",
+  "Chinese (Mandarin)": "中文（普通话）",
+  "Cantonese": "粤语",
+  "English": "英语",
+  "Japanese": "日语",
+  "Korean": "韩语",
+  "French": "法语",
+  "German": "德语",
+  "Spanish": "西班牙语",
+  "Portuguese": "葡萄牙语",
+  "Italian": "意大利语",
+  "Russian": "俄语",
+  "Dutch": "荷兰语",
+  "Polish": "波兰语",
+  "Turkish": "土耳其语",
+  "Vietnamese": "越南语",
+  "Indonesian": "印度尼西亚语",
+  "Hindi": "印地语",
+  "Czech": "捷克语",
+  "Danish": "丹麦语",
+  "Finnish": "芬兰语",
+  "Norwegian": "挪威语",
+  "Romanian": "罗马尼亚语",
+  "Swedish": "瑞典语",
+  "Ukrainian": "乌克兰语",
+
+  // === v2.35.1 Plugins, Bundles, Marketplace & Permissions ===
+  "UI Plugins": "UI 插件",
+  "UI plugins": "UI 插件",
+  "Show Plugins": "显示插件",
+  "Show or Hide Plugins": "显示或隐藏插件",
+  "Plugins Options": "插件选项",
+  "Start Plugin": "启动插件",
+  "Plugin disabled": "插件已禁用",
+  "Plugin permissions": "插件权限",
+  "Manage permissions": "管理权限",
+  "Filter plugins": "筛选插件",
+  "Build With Google plugins": "Build With Google 插件",
+  "This plugin is currently stopped. Events and stdout streams will appear here once started.": "此插件当前已停止。启动后，事件与标准输出流将显示在此处。",
+  "Add bundle": "添加扩展包",
+  "Remove bundle": "移除扩展包",
+  "Review bundle before adding": "添加前请先审查扩展包",
+  "Review contents": "查看内容",
+  "Loading bundles...": "正在加载扩展包...",
+  "No bundles available.": "暂无可用扩展包。",
+  "Curated sets of plugins for common workflows and roles.": "面向常见工作流与角色的精选插件合集。",
+  "Failed to add bundle.": "添加扩展包失败。",
+  "Failed to add bundle. Please try again.": "添加扩展包失败，请重试。",
+  "Failed to load marketplace bundles. Please try again.": "加载插件市场扩展包失败，请重试。",
+  "Failed to update the bundle. Please try again.": "更新扩展包失败，请重试。",
+  "Disabling or removing this bundle doesn't affect it.": "禁用或移除此扩展包不会影响该插件。",
+  "Removed from the marketplace. Stays installed until you uninstall it.": "已从插件市场下架，但在您卸载前仍会保持安装。",
+  "Included with plugin": "随插件附带",
+  "Installed separately": "单独安装",
+  "from a plugin": "来自插件",
+  "Changes plugins can make without asking.": "插件无需询问即可执行的操作。",
+  "Nothing is always allowed. You'll be asked before this plugin makes changes.": "当前无始终允许的操作。插件执行更改前将会询问您。",
+  "These come with the plugin and can't be revoked.": "这些权限随插件自带，无法撤销。",
+  "Revoke all": "全部撤销",
+  "Permission": "权限",
+  "Permission decision": "权限决策",
+  "Permissions cannot be changed while the agent is running": "智能体运行期间无法修改权限",
+  "Allowed by you": "已由您允许",
+  "Allowed in this conversation": "已在此对话中允许",
+  "Always allowed": "始终允许",
+  "Always allowed in this project": "在此项目中始终允许",
+  "Credentials are only sent to the domains listed.": "凭据仅会发送到所列域名。",
+  "Credentials stay on this machine and are only sent to the domains listed.": "凭据将保留在本机，且仅发送到所列域名。",
+  "Other credentials stay on this machine.": "其他凭据将保留在本机。",
+  "No sign-in required. This app is ready to use.": "无需登录，此应用已可直接使用。",
+  "Reconnect account": "重新连接账号",
+  "Disconnect account": "断开账号连接",
+  "Error starting sign-in: this host can't start it": "启动登录失败：此主机无法发起登录",
+  "Failed to load your customizations. Please try again.": "加载您的自定义扩展失败，请重试。",
+  "No MCP servers available.": "暂无可用 MCP 服务器。",
+  "Sidecar disabled": "Sidecar 已禁用",
+
+  // === v2.35.1 Remote Agents, SSH, Automations, Misc UI ===
+  "Clone from Remote": "从远程克隆",
+  "Clone from This Computer": "从此电脑克隆",
+  "Cloud Conversation": "云端对话",
+  "Cloud conversation": "云端对话",
+  "Create Agent": "创建智能体",
+  "New Agent": "新建智能体",
+  "New agent": "新建智能体",
+  "Agent goal": "智能体目标",
+  "Agent name": "智能体名称",
+  "What should this agent accomplish?": "此智能体需要完成什么任务？",
+  "Personal agent running as you": "以您本人身份运行的个人智能体",
+  "Shared agent for your team": "面向您团队的共享智能体",
+  "Runs on this machine": "在本机运行",
+  "For Me": "仅自己",
+  "For My Team": "面向团队",
+  "Couldn't create the agent. Try again.": "无法创建智能体，请重试。",
+  "Failed to list custom agents": "列出自定义智能体失败",
+  "Show Automations": "显示自动化任务",
+  "New automation": "新建自动化任务",
+  "Create automation": "创建自动化任务",
+  "Failed to create automation.": "创建自动化任务失败。",
+  "Matches this automation's active identity.": "与该自动化任务当前启用的身份匹配。",
+  "automation and can only be deleted by deleting that automation.": "自动化任务管理，只能通过删除该自动化任务来移除。",
+  "hourly, daily, or weekly schedule": "每小时、每日或每周计划",
+  "valid schedule": "有效计划",
+  "unique name": "唯一名称",
+  "text cannot be empty": "文本不能为空",
+  "Search by name or username": "按名称或用户名搜索",
+  "Search identities": "搜索身份",
+  "No matching identities": "无匹配的身份",
+  "Declared by": "声明来源",
+  "Initialized with": "初始化自",
+  "Self-watch target presets": "自监控目标预设",
+  "Setup script": "初始化脚本",
+  "Set up my environment": "配置我的环境",
+  "Command setup script": "命令初始化脚本",
+  "Provisioning": "正在配置环境",
+  "Not running": "未运行",
+  "Not started": "未启动",
+  "No longer active": "已不再活跃",
+  "No longer available": "已不再可用",
+  "Name unavailable": "名称不可用",
+  "Create a project on a machine you reach over SSH. It opens in that host's own window.": "在可通过 SSH 访问的机器上创建项目，它将在该主机的独立窗口中打开。",
+  "Waiting for approval to grant administrator access": "等待授予管理员访问权限的审批",
+  "Toggle Virtual Machine": "切换虚拟机",
+  "Coordinators Options": "协调器选项",
+  "Coordinator": "协调器",
+  "Retrying the coordinator start failed.": "重试启动协调器失败。",
+  "Writing the coordinator row failed.": "写入协调器记录失败。",
+  "Application Menu": "应用菜单",
+  "Managed by application menu": "由应用菜单管理",
+  "reserved for sidebar switching": "保留用于侧边栏切换",
+  "Title": "标题",
+  "Kind": "类型",
+  "Value": "值",
+  "Category": "分类",
+  "Active": "活跃",
+  "Chosen": "已选",
+  "Self": "自身",
+  "None": "无",
+  "Unnamed": "未命名",
+  "Always open": "始终打开",
+  "In chat": "在对话中",
+  "Computer": "计算机",
+  "Command prompt": "命令提示符",
+  "Checks": "检查项",
+  "Commits": "提交记录",
+  "Yes, and always allow '": "是，且始终允许 '",
+  "Yes, save rule for '": "是，保存规则：'",
+  "Applied": "已应用",
+  "Add anyway": "仍然添加",
+  "Add target": "添加目标",
+  "Ignore": "忽略",
+  "Any resource": "任意资源",
+  "Repo": "代码库",
+  "Directory not shown": "目录未显示",
+  "This Conversation": "此对话",
+  "Your plan": "您的套餐",
+  "Third-party": "第三方",
+  "Access restricted": "访问受限",
+  "Missing required field": "缺少必填字段",
+  "Reset to auto": "重置为自动",
+  "Mouse button released": "已释放鼠标按键",
+  "Telemetry is turned off for your account.": "您的账号已关闭遥测。",
+  "This setting is turned off for your account.": "您的账号已关闭此设置。",
+  "Automated safeguards help to protect your conversations from insecure or unsafe content. That being said, users should be aware of potential agentic risks, including data exfiltration.": "自动化安全防护有助于保护您的对话免受不安全内容影响。尽管如此，用户仍应注意潜在的智能体风险（包括数据外泄）。",
+  "Web (desktop, remote agents)": "Web（桌面端、远程智能体）",
+  "Web (desktop, remote agents, PWA)": "Web（桌面端、远程智能体、PWA）",
+  "Web (mobile, remote agents)": "Web（移动端、远程智能体）",
+  "Web (mobile, remote agents, PWA)": "Web（移动端、远程智能体、PWA）",
+  "Appears larger on mobile": "在移动端显示更大",
+  "In System Settings, turn on": "在系统设置中，打开",
+  "In System Settings, click": "在系统设置中，点击",
+  "Already on? Select": "已经开启？请选择",
+  ", then turn it on.": "，然后将其打开。",
+  ", choose": "，选择",
+  ", click": "，点击",
+  ", then": "，然后",
+  "drag it back in from the small window.": "从悬浮小窗拖回列表中。",
+  ". If it isn't in the list, drag it in from the small window next to System Settings.": "。如果列表中没有，请从“系统设置”旁的小窗口将其拖入。",
+  "the app": "该应用",
+  "Most popular first": "按热度优先",
+  "Most popular matches first": "按匹配热度优先",
+  "can now": "现在可以",
+  "says.": "输出的内容。",
+  "waiting": "等待中",
+  "not installed": "未安装",
+  "available run location": "可用运行位置",
+  "(opens in a new tab)": "(在新标签页中打开)",
+  "(opens in external browser)": "(在外部浏览器中打开)",
+  "(required)": "(必填)",
+  "Side question (conversation": "附加问题（会话",
+  "WSL:": "WSL：",
+  "Breadcrumb": "面包屑导航",
+  "Code": "代码",
+  "Sparkles": "星光",
+  "Wrench": "扳手",
+  "Shield": "盾牌",
+  "Speedometer": "速度计",
+  "Gauge": "仪表盘",
+  "Eye": "眼睛",
+  "Flask": "烧瓶",
+  "Radar": "雷达",
+  "Robot": "机器人",
+  "Bot": "机器人",
+  "Tree": "树形",
+  "Sliders": "滑块"
 };
 
   // 2. Build Lowercase Lookup Map for Case-Insensitive Fallback
@@ -3876,6 +4306,465 @@
       regex: /^Send feedback as (.+)$/i,
       replacer: function(_, name) {
         return '以 ' + name + ' 身份发送反馈';
+      }
+    },
+
+    // === v2.35.1 Dynamic Patterns ===
+    // Thinking / working duration & elapsed uptime
+    {
+      regex: /^Thought for\s+(.+)$/i,
+      replacer: function(_, dur) {
+        return '已思考 ' + translateShortDuration(dur);
+      }
+    },
+    {
+      regex: /^Worked for\s+(.+)$/i,
+      replacer: function(_, dur) {
+        return '已工作 ' + translateShortDuration(dur);
+      }
+    },
+    {
+      regex: /^Still thinking,\s*([0-9]+)\s*seconds?$/i,
+      replacer: function(_, sec) {
+        return '仍在思考，已用时 ' + sec + ' 秒';
+      }
+    },
+    {
+      regex: /^Running for\s+(.+)$/i,
+      replacer: function(_, dur) {
+        return '已运行 ' + translateShortDuration(dur);
+      }
+    },
+    {
+      regex: /^Up\s+([0-9]+(?:\.[0-9]+)?\s*[dhms](?:\s+[0-9]+(?:\.[0-9]+)?\s*[dhms])*|<1m)$/i,
+      replacer: function(_, dur) {
+        return '已运行 ' + translateShortDuration(dur);
+      }
+    },
+
+    // Background tasks, subagents & queued messages
+    {
+      regex: /^([0-9]+)\s+background tasks?$/i,
+      replace: '$1 个后台任务'
+    },
+    {
+      regex: /^([0-9]+)\s+subagents?$/i,
+      replace: '$1 个子智能体'
+    },
+    {
+      regex: /^Message queued\.\s*([0-9]+)\s+messages? in queue\.$/i,
+      replace: '消息已加入队列。队列中现有 $1 条消息。'
+    },
+    {
+      regex: /^Run\s+(.+?)\s+now$/i,
+      replacer: function(_, target) {
+        return '立即运行 ' + target;
+      }
+    },
+    {
+      regex: /^Pause\s+(.+)$/i,
+      replacer: function(_, target) {
+        return '暂停 ' + target;
+      }
+    },
+    {
+      regex: /^Resume\s+(.+)$/i,
+      replacer: function(_, target) {
+        return '恢复 ' + target;
+      }
+    },
+    {
+      regex: /^Restart\s+(.+)$/i,
+      replacer: function(_, target) {
+        return '重启 ' + target;
+      }
+    },
+    {
+      regex: /^Restarted\s+"(.+?)"\.?$/i,
+      replacer: function(_, target) {
+        return '已重启 "' + target + '"。';
+      }
+    },
+    {
+      regex: /^Open Subagent:\s*(.+)$/i,
+      replacer: function(_, name) {
+        return '打开子智能体：' + name;
+      }
+    },
+    {
+      regex: /^Stop\s+(.+?)\?$/i,
+      replacer: function(_, target) {
+        const t = target.replace(/^([0-9]+)\s+(tasks?|subagents?|terminals?)$/i, function(__, n, w) {
+          const u = w.toLowerCase().startsWith('task') ? '个任务' : w.toLowerCase().startsWith('subagent') ? '个子智能体' : '个终端';
+          return n + ' ' + u;
+        });
+        return '确定要停止 ' + t + ' 吗？';
+      }
+    },
+    {
+      regex: /^Stop\s+(.+)$/i,
+      replacer: function(_, target) {
+        const t = target.replace(/^([0-9]+)\s+(tasks?|subagents?|terminals?)$/i, function(__, n, w) {
+          const u = w.toLowerCase().startsWith('task') ? '个任务' : w.toLowerCase().startsWith('subagent') ? '个子智能体' : '个终端';
+          return n + ' ' + u;
+        });
+        return '停止 ' + t;
+      }
+    },
+    {
+      regex: /^Stopping\s+(.+)$/i,
+      replacer: function(_, target) {
+        const t = target.replace(/^([0-9]+)\s+(tasks?|subagents?|terminals?)$/i, function(__, n, w) {
+          const u = w.toLowerCase().startsWith('task') ? '个任务' : w.toLowerCase().startsWith('subagent') ? '个子智能体' : '个终端';
+          return n + ' ' + u;
+        });
+        return '正在停止 ' + t;
+      }
+    },
+    {
+      regex: /^Stopped\s+(.+)$/i,
+      replacer: function(_, target) {
+        const t = target.replace(/^([0-9]+)\s+(tasks?|subagents?|terminals?)$/i, function(__, n, w) {
+          const u = w.toLowerCase().startsWith('task') ? '个任务' : w.toLowerCase().startsWith('subagent') ? '个子智能体' : '个终端';
+          return n + ' ' + u;
+        });
+        return '已停止 ' + t;
+      }
+    },
+
+    // Credits & rules token budget
+    {
+      regex: /^Available AI credits:\s*(.+)$/i,
+      replacer: function(_, amt) {
+        return '可用 AI 额度：' + amt;
+      }
+    },
+    {
+      regex: /^Exceeded the rules token budget\.\s*Full rule content \((.+?)\) was replaced with a lightweight file-path pointer in context\.?$/i,
+      replacer: function(_, tok) {
+        return '已超出规则 Token 预算。完整规则内容 (' + tok.replace(/\btokens?\b/i, 'Token') + ') 在上下文中已替换为轻量级文件路径指针。';
+      }
+    },
+
+    // Built-in browser cookies, navigation blocks & steps
+    {
+      regex: /^Delete cookies for\s+(.+)$/i,
+      replacer: function(_, site) {
+        return '删除 ' + site + ' 的 Cookie';
+      }
+    },
+    {
+      regex: /^Deleted cookies for\s+(.+)$/i,
+      replacer: function(_, site) {
+        return '已删除 ' + site + ' 的 Cookie';
+      }
+    },
+    {
+      regex: /^Showing latest\s+([0-9]+)\s+browser steps?$/i,
+      replace: '显示最近 $1 个浏览器步骤'
+    },
+    {
+      regex: /^Blocked URL\s+"(.+?)"$/i,
+      replacer: function(_, u) {
+        return '已拦截 URL "' + u + '"';
+      }
+    },
+    {
+      regex: /^Blocked navigation to\s+"(.+?)"$/i,
+      replacer: function(_, u) {
+        return '已拦截跳转到 "' + u + '"';
+      }
+    },
+    {
+      regex: /^Blocked origin\s+"(.+?)"$/i,
+      replacer: function(_, o) {
+        return '已拦截来源 "' + o + '"';
+      }
+    },
+    {
+      regex: /^Blocked popup navigation to unapproved domain:\s*(.+)$/i,
+      replacer: function(_, d) {
+        return '已拦截跳转到未批准域名的弹窗：' + d;
+      }
+    },
+
+    // Plugins, bundles, hooks & automations
+    {
+      regex: /^Managed by the\s+(.+?)\s+plugin$/i,
+      replacer: function(_, name) {
+        return '由 ' + name + ' 插件管理';
+      }
+    },
+    {
+      regex: /^Managed by the\s+(.+?)\s+automation$/i,
+      replacer: function(_, name) {
+        return '由 ' + name + ' 自动化任务管理';
+      }
+    },
+    {
+      regex: /^Are you sure you want to delete the hook\s+"(.+?)"\?$/i,
+      replacer: function(_, name) {
+        return '确定要删除 Hook 钩子 "' + name + '" 吗？';
+      }
+    },
+    {
+      regex: /^UI Plugin\s+([0-9]+)$/i,
+      replace: 'UI 插件 $1'
+    },
+    {
+      regex: /^Add bundle\s+(.+)$/i,
+      replacer: function(_, name) {
+        return '添加扩展包 ' + name;
+      }
+    },
+    {
+      regex: /^Adding plugins from\s+(.+)$/i,
+      replacer: function(_, src) {
+        return '正在从 ' + src + ' 添加插件';
+      }
+    },
+    {
+      regex: /^Failed to enable plugin\s+(.+)$/i,
+      replacer: function(_, name) {
+        return '启用插件 ' + name + ' 失败';
+      }
+    },
+    {
+      regex: /^Review\s+(.+?)\s+before installing$/i,
+      replacer: function(_, name) {
+        return '安装前请审查 ' + name;
+      }
+    },
+    {
+      regex: /^These plugins in\s+(.+?)\s+may have looser code review\.\s*Review their contents before adding the bundle\.?$/i,
+      replacer: function(_, name) {
+        return name + ' 中的这些插件可能经过较宽松的代码审查。添加扩展包前请先查看其内容。';
+      }
+    },
+    {
+      regex: /^This plugin in\s+(.+?)\s+may have looser code review\.\s*Review its contents before adding the bundle\.?$/i,
+      replacer: function(_, name) {
+        return name + ' 中的此插件可能经过较宽松的代码审查。添加扩展包前请先查看其内容。';
+      }
+    },
+    {
+      regex: /^All\s+([0-9]+)\s+will be revoked\.\s*The plugin will ask before doing this again\.?$/i,
+      replace: '全部 $1 项权限将被撤销。该插件下次执行此操作前会再次询问。'
+    },
+    {
+      regex: /^Revoke all:\s*(.+)$/i,
+      replacer: function(_, target) {
+        return '全部撤销：' + target;
+      }
+    },
+    {
+      regex: /^Revoke:\s*(.+)$/i,
+      replacer: function(_, target) {
+        return '撤销：' + target;
+      }
+    },
+    {
+      regex: /^Created automation\s+"(.+?)"\.?$/i,
+      replacer: function(_, name) {
+        return '已创建自动化任务 "' + name + '"。';
+      }
+    },
+    {
+      regex: /^Deleted\s+"(.+?)"\.?$/i,
+      replacer: function(_, name) {
+        return '已删除 "' + name + '"。';
+      }
+    },
+    {
+      regex: /^Failed to delete\s+"(.+?)"\.?$/i,
+      replacer: function(_, name) {
+        return '删除 "' + name + '" 失败';
+      }
+    },
+    {
+      regex: /^Runs even when your computer is off\.\s*(.+)$/i,
+      replacer: function(_, tail) {
+        const t = tail.includes('Schedules and events')
+          ? '支持定时计划与事件触发。'
+          : tail.includes('Schedules only')
+            ? '仅支持定时计划。'
+            : tail;
+        return '即使您的电脑处于关机状态也会运行。' + t;
+      }
+    },
+
+    // History steps, questionnaire, permissions & side question
+    {
+      regex: /^Cancel Questionnaire and Stop the Agent\s*\((.+?)\)$/i,
+      replacer: function(_, key) {
+        return '取消问卷并停止智能体 (' + key + ')';
+      }
+    },
+    {
+      regex: /^No visible messages in last\s+([0-9]+)\s+steps\.\s*Activate Load older messages to continue\.?$/i,
+      replace: '最近 $1 个步骤中没有可见消息。请点击“加载较早消息”以继续查看。'
+    },
+    {
+      regex: /^No messages in last\s+([0-9]+)\s+steps,\s*load older$/i,
+      replace: '最近 $1 个步骤中没有消息，点击加载较早消息'
+    },
+    {
+      regex: /^Side question \(conversation\s+([^)]+)\):\s*(.*)$/i,
+      replacer: function(_, cid, title) {
+        return '附加问题（会话 ' + cid + '）：' + title;
+      }
+    },
+    {
+      regex: /^Yes,\s*allow downloads from\s+(.+?)\s+for this run$/i,
+      replacer: function(_, host) {
+        return '是，仅本次运行允许从 ' + host + ' 下载';
+      }
+    },
+    {
+      regex: /^Yes,\s*allow downloads from\s+(.+?)\s+in this conversation$/i,
+      replacer: function(_, host) {
+        return '是，在此对话中允许从 ' + host + ' 下载';
+      }
+    },
+    {
+      regex: /^Yes,\s*always allow downloads from\s+(.+)$/i,
+      replacer: function(_, host) {
+        return '是，始终允许从 ' + host + ' 下载';
+      }
+    },
+    {
+      regex: /^Yes,\s*allow\s+(.+?)\s+in this conversation$/i,
+      replacer: function(_, target) {
+        return '是，在此对话中允许 ' + target;
+      }
+    },
+    {
+      regex: /^Yes,\s*always allow\s+(.+)$/i,
+      replacer: function(_, target) {
+        return '是，始终允许 ' + target;
+      }
+    },
+    {
+      regex: /^Conflicts with your configured Ask permission:\s*(.+)$/i,
+      replacer: function(_, detail) {
+        return '与您配置的询问权限冲突：' + detail;
+      }
+    },
+    {
+      regex: /^Requires manual confirmation:\s*(.+)$/i,
+      replacer: function(_, detail) {
+        return '需要手动确认：' + detail;
+      }
+    },
+
+    // Remote / SSH / Screen Recording / Workspace dialogs
+    {
+      regex: /^Open Google Chrome on\s+(.+?)\.?$/i,
+      replacer: function(_, host) {
+        return '在 ' + host + ' 上打开 Google Chrome。';
+      }
+    },
+    {
+      regex: /^If\s+(.+?)\s+is a Cloudtop,\s*open it in$/i,
+      replacer: function(_, host) {
+        return '如果 ' + host + ' 是 Cloudtop，请在以下位置打开：';
+      }
+    },
+    {
+      regex: /^You're signing in on\s+(.+?)\.\s*Your sign-in stays on that machine\.?$/i,
+      replacer: function(_, host) {
+        return '您正在 ' + host + ' 上登录。您的登录状态将保留在该机器上。';
+      }
+    },
+    {
+      regex: /^SSH Config\s*\((.+)\)$/i,
+      replacer: function(_, name) {
+        return 'SSH 配置 (' + name + ')';
+      }
+    },
+    {
+      regex: /^SSH config:\s*(.+)$/i,
+      replacer: function(_, cfg) {
+        return 'SSH 配置：' + cfg.replace(/\(default\)/i, '(默认)');
+      }
+    },
+    {
+      regex: /^Where the agent runs,\s*current:\s*(.+)$/i,
+      replacer: function(_, cur) {
+        const c = DICT[cur.trim()] || DICT_LOWER[cur.trim().toLowerCase()] || cur;
+        return '智能体运行位置，当前：' + c;
+      }
+    },
+    {
+      regex: /^Relaunch\s+(.+?)\s+to finish Screen Recording\.?$/i,
+      replacer: function(_, app) {
+        return '重新启动 ' + app + ' 以完成屏幕录制授权。';
+      }
+    },
+    {
+      regex: /^Couldn't remove\s+(.+?)\s+from Recent$/i,
+      replacer: function(_, host) {
+        return '无法从最近列表中移除 ' + host;
+      }
+    },
+    {
+      regex: /^Removed\s+(.+?)\s+from Recent$/i,
+      replacer: function(_, host) {
+        return '已从最近列表中移除 ' + host;
+      }
+    },
+    {
+      regex: /^Hide\s+(.+?)\s+from this list$/i,
+      replacer: function(_, host) {
+        return '从此列表中隐藏 ' + host;
+      }
+    },
+    {
+      regex: /^Hid\s+(.+)$/i,
+      replacer: function(_, host) {
+        return '已隐藏 ' + host;
+      }
+    },
+    {
+      regex: /^Show\s+(.+?)\s+in the list again$/i,
+      replacer: function(_, host) {
+        return '在列表中重新显示 ' + host;
+      }
+    },
+    {
+      regex: /^Showing\s+(.+?)\s+again$/i,
+      replacer: function(_, host) {
+        return '已重新显示 ' + host;
+      }
+    },
+    {
+      regex: /^Open\s+(.+?)\s+link\?$/i,
+      replacer: function(_, p) {
+        return '确定要打开 ' + p + ' 链接吗？';
+      }
+    },
+    {
+      regex: /^Open\s+(.+?)\s+settings$/i,
+      replacer: function(_, name) {
+        return '打开 ' + name + ' 设置';
+      }
+    },
+    {
+      regex: /^Reopen\s+(.+?)\s+settings$/i,
+      replacer: function(_, name) {
+        return '重新打开 ' + name + ' 设置';
+      }
+    },
+    {
+      regex: /^Move this conversation to\s+"(.+?)"\?$/i,
+      replacer: function(_, target) {
+        return '确定要将此对话移动到 "' + target + '" 吗？';
+      }
+    },
+    {
+      regex: /^Remove this conversation from its\s+(workspace|project)\?$/i,
+      replacer: function(_, kind) {
+        return '确定要将此对话从其' + (kind.toLowerCase() === 'workspace' ? '工作区' : '项目') + '中移除吗？';
       }
     }
   ];

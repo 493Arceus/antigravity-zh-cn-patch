@@ -81,7 +81,9 @@
         lastChunkTime: 0,
         lastTokenCount: 0,
         smoothedRate: 0,
+        smoothedTotalRate: 0,
         finalTurnRate: 0,
+        finalTotalTurnRate: 0,
         liveServerTtftSec: 0,
         slidingHistory: [],
         baselineStepIndex: -1,
@@ -97,7 +99,7 @@
           lastStepInput: 0, lastStepCacheRead: 0, lastStepOutput: 0, lastStepThinking: 0, lastStepResponse: 0
         },
         lastTurnStats: {
-          tokens: 0, thinkingTokens: 0, responseTokens: 0, duration: 0, ttft: 0, rate: 0
+          tokens: 0, thinkingTokens: 0, responseTokens: 0, duration: 0, ttft: 0, totalDuration: 0, rate: 0, totalRate: 0
         }
       };
 
@@ -108,6 +110,15 @@
           if (pt && toNum(pt.rate) > 0 && toNum(pt.rate) < 800) {
             store.lastTurnStats = pt;
             store.finalTurnRate = pt.rate;
+            if (toNum(pt.totalRate) > 0 && toNum(pt.totalRate) < 800) {
+              store.finalTotalTurnRate = pt.totalRate;
+            } else {
+              const dur = toNum(pt.duration) + toNum(pt.ttft);
+              if (dur > 0 && toNum(pt.tokens) > 0) {
+                store.finalTotalTurnRate = pt.tokens / dur;
+                store.lastTurnStats.totalRate = store.finalTotalTurnRate;
+              }
+            }
           }
         }
         const savedCache = localStorage.getItem(`agy_cache_${key}`);
@@ -379,17 +390,33 @@
         ttftSec = 0;
       }
 
+      if (ttftSec <= 0 && store.liveServerTtftSec > 0) {
+        ttftSec = store.liveServerTtftSec;
+      }
+
+      let totalDurationSec = durationSec + Math.max(0, ttftSec);
+      if (totalDurationSec <= 0 && endMs > createdMs) {
+        totalDurationSec = (endMs - createdMs) / 1000;
+      }
+      if (totalDurationSec < durationSec) {
+        totalDurationSec = durationSec;
+      }
+
       if (durationSec > 0.2 && lastCompletedStep.tokens > 0) {
         const rate = lastCompletedStep.tokens / durationSec;
+        const totalRate = totalDurationSec > 0 ? (lastCompletedStep.tokens / totalDurationSec) : rate;
         if (rate > 0 && rate < 800) {
           store.finalTurnRate = rate;
+          store.finalTotalTurnRate = totalRate > 0 && totalRate < 800 ? totalRate : rate;
           store.lastTurnStats = {
             tokens: Math.round(lastCompletedStep.tokens),
             thinkingTokens: Math.round(lastCompletedStep.thinkingTokens),
             responseTokens: Math.round(lastCompletedStep.responseTokens),
             duration: durationSec,
             ttft: Math.max(0, ttftSec),
-            rate: store.finalTurnRate
+            totalDuration: totalDurationSec,
+            rate: store.finalTurnRate,
+            totalRate: store.finalTotalTurnRate
           };
           try {
             localStorage.setItem(`agy_turn_${store.convId}`, JSON.stringify(store.lastTurnStats));
@@ -573,6 +600,10 @@
       store.lastChunkTime = now;
       const initElapsed = Math.max(0.08, (now - store.firstTokenTime) / 1000);
       store.smoothedRate = newTotalTokens / initElapsed;
+      const initialTotalElapsed = store.requestStartTime > 0
+        ? Math.max(0.1, (now - store.requestStartTime) / 1000)
+        : (serverTtftSec > 0 ? initElapsed + serverTtftSec : initElapsed);
+      store.smoothedTotalRate = newTotalTokens / initialTotalElapsed;
       if (store.convId === getActiveConvId()) {
         updateAllBadges();
         if (isPopoverOpen) renderPopoverContent();
@@ -595,6 +626,14 @@
       ? serverStreamingElapsedSec
       : Math.max(0.1, (now - store.firstTokenTime) / 1000);
     const overallAvgRate = newTotalTokens / totalElapsed;
+
+    const fullTotalElapsed = store.requestStartTime > 0
+      ? Math.max(0.1, (now - store.requestStartTime) / 1000)
+      : (store.liveServerTtftSec > 0 ? totalElapsed + store.liveServerTtftSec : totalElapsed);
+    const overallAvgTotalRate = newTotalTokens / fullTotalElapsed;
+    store.smoothedTotalRate = store.smoothedTotalRate <= 0
+      ? overallAvgTotalRate
+      : store.smoothedTotalRate * 0.35 + overallAvgTotalRate * 0.65;
 
     if (store.slidingHistory.length >= 2) {
       const oldest = store.slidingHistory[0];
@@ -655,6 +694,30 @@
     };
   }
 
+  function formatSingleRate(rate, u = unit) {
+    const validRate = Number(rate) > 0 && Number.isFinite(Number(rate)) ? Number(rate) : 0;
+    if (validRate <= 0) {
+      return u === 's' ? '-- tok/s' : '-- tok/m';
+    }
+    if (u === 's') {
+      return validRate >= 100 ? `${Math.round(validRate)} tok/s` : `${validRate.toFixed(1)} tok/s`;
+    } else {
+      const perMin = Math.round(validRate * 60);
+      return `${perMin.toLocaleString()} tok/m`;
+    }
+  }
+
+  function formatSingleRateNum(rate, u = unit) {
+    const validRate = Number(rate) > 0 && Number.isFinite(Number(rate)) ? Number(rate) : 0;
+    if (validRate <= 0) return '--';
+    if (u === 's') {
+      return validRate >= 100 ? `${Math.round(validRate)}` : `${validRate.toFixed(1)}`;
+    } else {
+      const perMin = Math.round(validRate * 60);
+      return `${perMin.toLocaleString()}`;
+    }
+  }
+
   function getFormattedRate() {
     const store = getActiveStore();
     if (store.turnState === 'waiting') {
@@ -668,12 +731,16 @@
       return unit === 's' ? '-- tok/s' : '-- tok/m';
     }
 
-    if (unit === 's') {
-      return validRate >= 100 ? `${Math.round(validRate)} tok/s` : `${validRate.toFixed(1)} tok/s`;
-    } else {
-      const perMin = Math.round(validRate * 60);
-      return `${perMin.toLocaleString()} tok/m`;
-    }
+    return formatSingleRate(validRate, unit);
+  }
+
+  function getRateTooltip() {
+    const store = getActiveStore();
+    const decodeRate = store.turnState === 'streaming' ? store.smoothedRate : store.finalTurnRate;
+    const totalRate = store.turnState === 'streaming' ? store.smoothedTotalRate : store.finalTotalTurnRate;
+    const validDecode = Number(decodeRate) > 0 && Number.isFinite(Number(decodeRate)) ? Number(decodeRate) : 0;
+    const validTotal = Number(totalRate) > 0 && Number.isFinite(Number(totalRate)) ? Number(totalRate) : 0;
+    return `⚡ 解码速率: ${formatSingleRate(validDecode, unit)} | ⏱️ 综合速率 (含等待首字): ${formatSingleRate(validTotal, unit)}`;
   }
 
   function getFormattedCache() {
@@ -779,19 +846,29 @@
     const store = getActiveStore();
     const cache = getCacheMetrics();
     const isGenerating = store.turnState === 'waiting' || store.turnState === 'streaming';
-    const rate = isGenerating ? store.smoothedRate : store.finalTurnRate;
-    const validRate = Number(rate) > 0 && Number.isFinite(Number(rate)) ? Number(rate) : 0;
+    const decodeRate = isGenerating ? store.smoothedRate : store.finalTurnRate;
+    const totalRate = isGenerating ? store.smoothedTotalRate : store.finalTotalTurnRate;
+    const validDecodeRate = Number(decodeRate) > 0 && Number.isFinite(Number(decodeRate)) ? Number(decodeRate) : 0;
+    const validTotalRate = Number(totalRate) > 0 && Number.isFinite(Number(totalRate)) ? Number(totalRate) : 0;
 
-    const rateText = validRate > 0
-      ? (unit === 's'
-          ? `${validRate >= 100 ? Math.round(validRate) : validRate.toFixed(1)} tok/s`
-          : `${Math.round(validRate * 60).toLocaleString()} tok/m`)
+    const decodeRateText = validDecodeRate > 0
+      ? formatSingleRate(validDecodeRate, unit)
       : (store.turnState === 'waiting' ? '等待首字响应...' : '-- tok/s');
 
-    const altRateText = validRate > 0
+    const altDecodeRateText = validDecodeRate > 0
       ? (unit === 's'
-          ? `(${Math.round(validRate * 60).toLocaleString()} TPM)`
-          : `(${validRate >= 100 ? Math.round(validRate) : validRate.toFixed(1)} tok/s)`)
+          ? `(${Math.round(validDecodeRate * 60).toLocaleString()} TPM)`
+          : `(${validDecodeRate >= 100 ? Math.round(validDecodeRate) : validDecodeRate.toFixed(1)} tok/s)`)
+      : '';
+
+    const totalRateText = validTotalRate > 0
+      ? formatSingleRate(validTotalRate, unit)
+      : (store.turnState === 'waiting' ? '计算中...' : '-- tok/s');
+
+    const altTotalRateText = validTotalRate > 0
+      ? (unit === 's'
+          ? `(${Math.round(validTotalRate * 60).toLocaleString()} TPM)`
+          : `(${validTotalRate >= 100 ? Math.round(validTotalRate) : validTotalRate.toFixed(1)} tok/s)`)
       : '';
 
     let statusBadge = '';
@@ -831,6 +908,9 @@
               : Math.max(0, (performance.now() - store.requestStartTime) / 1000).toFixed(1)))
       : (store.lastTurnStats.ttft > 0 ? Number(store.lastTurnStats.ttft).toFixed(2) : '0.00');
 
+    const totalDurationVal = toNum(pureDuration) + toNum(ttftDuration);
+    const totalDuration = totalDurationVal > 0 ? totalDurationVal.toFixed(2) : '0.00';
+
     const nextHtml = `
       <div class="agy-card-header">
         <span class="agy-card-title">Token 速率与缓存监测</span>
@@ -838,8 +918,12 @@
       </div>
       <div class="agy-card-body">
         <div class="agy-metric-row">
-          <span class="agy-metric-label">⚡ 输出速率</span>
-          <span class="agy-metric-value agy-highlight">${rateText} <span class="agy-metric-sub">${altRateText}</span></span>
+          <span class="agy-metric-label">⚡ 解码速率 (纯输出)</span>
+          <span class="agy-metric-value agy-highlight">${decodeRateText} <span class="agy-metric-sub">${altDecodeRateText}</span></span>
+        </div>
+        <div class="agy-metric-row">
+          <span class="agy-metric-label">⏱️ 综合速率 (含等待首字)</span>
+          <span class="agy-metric-value agy-highlight-blue">${totalRateText} <span class="agy-metric-sub">${altTotalRateText}</span></span>
         </div>
         <div class="agy-metric-row">
           <span class="agy-metric-label">🎯 缓存命中率</span>
@@ -874,14 +958,18 @@
             <span class="agy-grid-val">${ttftDuration}s</span>
           </div>
           <div class="agy-grid-item">
+            <span class="agy-grid-label">全流程总耗时:</span>
+            <span class="agy-grid-val">${totalDuration}s</span>
+          </div>
+          <div class="agy-grid-item">
             <span class="agy-grid-label">累计总输出:</span>
             <span class="agy-grid-val">${sessionOutTokens > 0 ? formatCompactNumber(sessionOutTokens) : '--'}</span>
           </div>
         </div>
       </div>
       <div class="agy-card-footer">
-        <div>👉 点击左侧徽标切换单位 (${unit === 's' ? '当前: tok/s' : '当前: tok/m'})</div>
-        <div>👉 点击右侧徽标切换缓存百分比 / 容量明细</div>
+        <div>👉 点击速率徽标切换单位 (${unit === 's' ? '当前: tok/s' : '当前: tok/m'})</div>
+        <div>👉 点击缓存徽标切换百分比 / 容量明细</div>
       </div>
     `;
 
@@ -930,9 +1018,12 @@
     const cache = getCacheMetrics();
     const nextRateText = getFormattedRate();
     const nextCacheText = getFormattedCache();
+    const rateTooltip = getRateTooltip();
 
     const rateBadges = document.querySelectorAll('.agy-token-rate-badge');
     rateBadges.forEach((badge) => {
+      badge.title = rateTooltip;
+      badge.setAttribute('aria-label', rateTooltip);
       const valSpan = badge.querySelector('.agy-token-rate-value');
       if (valSpan && valSpan.textContent !== nextRateText) {
         valSpan.textContent = nextRateText;
@@ -987,7 +1078,8 @@
     const rateBadge = document.createElement('button');
     rateBadge.type = 'button';
     rateBadge.className = 'agy-token-rate-badge';
-    rateBadge.setAttribute('aria-label', 'Real-time Token Rate');
+    rateBadge.title = getRateTooltip();
+    rateBadge.setAttribute('aria-label', getRateTooltip());
 
     const rateSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     rateSvg.setAttribute('width', '12');
@@ -1251,6 +1343,15 @@
       .agy-highlight {
         color: #10b981;
         font-weight: 600;
+      }
+      .agy-highlight-blue {
+        color: #0284c7;
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .agy-highlight-blue {
+          color: #38bdf8;
+        }
       }
       .agy-metric-sub {
         font-size: 10px;
