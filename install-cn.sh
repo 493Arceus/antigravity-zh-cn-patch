@@ -309,8 +309,8 @@ for arg in "$@"; do
             ;;
         --help|-h)
             echo "用法: ./install-cn.sh [选项]"
-            echo "  --standard, -1           安装完整汉化（标准纯净版）"
-            echo "  --with-token-rate, -2    安装完整汉化 + 实时 Token 速率与缓存监控扩展 (推荐)"
+            echo "  --standard, -1           安装完整汉化（标准纯净版，默认）"
+            echo "  --with-token-rate, -2    安装完整汉化 + 实时 Token 速率与缓存监控扩展"
             echo "  --enable-token-rate, -3  单独开启 Token 速率监控扩展"
             echo "  --disable-token-rate, -4 单独关闭 Token 速率监控扩展"
             echo "  --uninstall, -5          一键卸载汉化，还原官方英文原版"
@@ -326,8 +326,8 @@ if [ -z "$ACTION" ]; then
     echo -e "\033[1;36m========================================================\033[0m"
     echo -e "\033[1;33m 请选择您要执行的操作：\033[0m"
     echo ""
-    echo -e "  [1] 安装完整汉化（标准纯净版）"
-    echo -e "  [2] 安装完整汉化 + 实时 Token 速率与缓存监控扩展 (推荐)"
+    echo -e "  [1] 安装完整汉化（标准纯净版） (默认推荐)"
+    echo -e "  [2] 安装完整汉化 + 实时 Token 速率与缓存监控扩展"
     echo -e "  \033[0;37m------------------------------------------------------\033[0m"
     echo -e "  [3] 单独开启 Token 速率监控扩展（需已安装汉化）"
     echo -e "  [4] 单独关闭 Token 速率监控扩展"
@@ -335,8 +335,8 @@ if [ -z "$ACTION" ]; then
     echo -e "  [0] 退出"
     echo ""
     echo -e "\033[0;37m--------------------------------------------------------\033[0m"
-    read -p " 请输入选项数字 [0-5] (直接回车默认 [2]): " choice
-    choice="${choice:-2}"
+    read -p " 请输入选项数字 [0-5] (直接回车默认 [1]): " choice
+    choice="${choice:-1}"
     case "$choice" in
         1) ACTION="install"; WITH_TOKEN_RATE=false ;;
         2) ACTION="install"; WITH_TOKEN_RATE=true ;;
@@ -344,7 +344,7 @@ if [ -z "$ACTION" ]; then
         4) ACTION="disable-token-rate" ;;
         5) ACTION="uninstall" ;;
         0) echo "已退出。"; exit 0 ;;
-        *) echo "输入无效，默认执行推荐安装（汉化 + Token 速率）。"; ACTION="install"; WITH_TOKEN_RATE=true ;;
+        *) echo "输入无效，默认执行标准纯净汉化安装。"; ACTION="install"; WITH_TOKEN_RATE=false ;;
     esac
 fi
 

@@ -399,8 +399,8 @@ if ([string]::IsNullOrWhiteSpace($Action) -and -not $WithTokenRate) {
     Write-Host "========================================================" -ForegroundColor Cyan
     Write-Host " 请选择您要执行的操作：" -ForegroundColor Yellow
     Write-Host ""
-    Write-Host "  [1] 安装完整汉化（标准纯净版）" -ForegroundColor White
-    Write-Host "  [2] 安装完整汉化 + 实时 Token 速率与缓存监控扩展 (推荐)" -ForegroundColor Magenta
+    Write-Host "  [1] 安装完整汉化（标准纯净版） (默认推荐)" -ForegroundColor White
+    Write-Host "  [2] 安装完整汉化 + 实时 Token 速率与缓存监控扩展" -ForegroundColor Magenta
     Write-Host "  ------------------------------------------------------" -ForegroundColor DarkGray
     Write-Host "  [3] 单独开启 Token 速率监控扩展（需已安装汉化）" -ForegroundColor Cyan
     Write-Host "  [4] 单独关闭 Token 速率监控扩展" -ForegroundColor Gray
@@ -409,11 +409,11 @@ if ([string]::IsNullOrWhiteSpace($Action) -and -not $WithTokenRate) {
     Write-Host ""
     Write-Host "--------------------------------------------------------" -ForegroundColor DarkGray
     try {
-        $choice = Read-Host " 请输入选项数字 [0-5] (直接回车默认 [2])"
+        $choice = Read-Host " 请输入选项数字 [0-5] (直接回车默认 [1])"
     } catch {
-        $choice = "2"
+        $choice = "1"
     }
-    if ([string]::IsNullOrWhiteSpace($choice)) { $choice = "2" }
+    if ([string]::IsNullOrWhiteSpace($choice)) { $choice = "1" }
 
     switch ($choice.Trim()) {
         "1" { $Action = "Install"; $WithTokenRate = $false }
@@ -423,9 +423,9 @@ if ([string]::IsNullOrWhiteSpace($Action) -and -not $WithTokenRate) {
         "5" { $Action = "Uninstall" }
         "0" { Write-Host "已退出。"; Exit 0 }
         default {
-            Write-Host "输入无效，默认执行推荐安装（汉化 + Token 速率）。" -ForegroundColor Yellow
+            Write-Host "输入无效，默认执行标准纯净汉化安装。" -ForegroundColor Yellow
             $Action = "Install"
-            $WithTokenRate = $true
+            $WithTokenRate = $false
         }
     }
 } elseif ([string]::IsNullOrWhiteSpace($Action) -and $WithTokenRate) {
@@ -453,8 +453,8 @@ switch ($Action.ToLower()) {
     }
     { $_ -in "help", "-help", "--help", "h", "-h", "/?" } {
         Write-Host "用法: powershell.exe -File install-cn.ps1 [-Action <操作>] [-WithTokenRate]"
-        Write-Host "  -Action Install -WithTokenRate       安装汉化 + Token 速率监控扩展 (推荐)"
-        Write-Host "  -Action Install                      安装纯净汉化"
+        Write-Host "  -Action Install -WithTokenRate       安装汉化 + Token 速率监控扩展"
+        Write-Host "  -Action Install                      安装纯净汉化 (默认)"
         Write-Host "  -Action EnableTokenRate              单独开启 Token 速率监控"
         Write-Host "  -Action DisableTokenRate             单独关闭 Token 速率监控"
         Write-Host "  -Action Uninstall                    卸载汉化，还原官方英文原版"
